@@ -161,6 +161,21 @@ main .ground-inverse { background: radial-gradient(120% 80% at 100% 0%, #15405c 
 
 .closing .footer__col h3 { color: #ffffff; }
 .closing .kicker { color: #ffffff; }
+/* About and team: height follows the content, so nothing slides under the next section */
+main > section#about, main > section#company { height: auto; min-height: 100vh; min-height: 100svh; }
+main > section#about > .wrap, main > section#company > .wrap { height: auto; }
+.about__lead { max-width: 64ch; }
+.vmi { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-5); margin-top: var(--s-7); }
+.vmi__item { background: var(--surface); border-radius: 18px; padding: 28px 28px 30px; border-top: 4px solid var(--green); }
+.vmi__item h3 { font-size: 1.25rem; margin: 0 0 12px; }
+.vmi__item p, .vmi__item ul { margin: 0; color: var(--muted); }
+.vmi__item ul { padding-left: 1.1em; display: grid; gap: 8px; }
+.why { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-4) var(--s-5); margin-top: var(--s-7); padding-top: var(--s-6); border-top: 1px solid var(--line); }
+.why__title { grid-column: 1 / -1; font-size: 1.25rem; margin: 0; }
+.why__item h4 { font-size: 1rem; margin: 0 0 6px; }
+.why__item p { margin: 0; color: var(--muted); }
+@media (max-width: 899px) { .vmi, .why { grid-template-columns: minmax(0, 1fr); } }
+
 /* the close grows with what it holds, so the photo never runs over the footer links on a short laptop screen */
 footer.closing { height: auto; min-height: 100svh; }
 footer.closing > .wrap { height: auto; grid-template-rows: auto auto; }
@@ -230,7 +245,7 @@ html.fade-ready [data-fade].is-in > * { opacity: 1; transform: none; }
         </div>
       </div>
       <div class="nav__item"><a class="nav__link" href="#gallery">Gallery</a></div>
-      <div class="nav__item"><a class="nav__link" href="#company">Company</a></div>
+      <div class="nav__item"><a class="nav__link" href="#about">About</a></div>
       <div class="nav__item"><a class="nav__link" href="#contact">Contact</a></div>
     </nav>
     <div class="nav__actions">
@@ -266,6 +281,39 @@ html.fade-ready [data-fade].is-in > * { opacity: 1; transform: none; }
       <button class="hero__dot" type="button" aria-label="Photo 3: container stuffing" aria-current="false"></button>
       <button class="hero__pause" type="button" aria-label="Pause the photographs" aria-pressed="false"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M4 2v10M10 2v10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
     </div>
+    </div>
+  </section>
+
+  <section class="section" id="about" aria-labelledby="about-h">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">About us</p>
+        <h2 id="about-h">A Jakarta trading company, founded in 2023</h2>
+        <p class="about__lead">Indonesia is rich in natural resources, and its spices, coconut, coffee and cocoa are sought by trading companies around the world for their variety and quality. PT DONYA TRANS NUSANTARA brings these products from Indonesian growers to buyers at home and abroad.</p>
+      </div>
+      <div class="vmi">
+        <div class="vmi__item">
+          <h3>Our vision</h3>
+          <p>To become a trusted and professional trading company and supplier, serving customers at home and abroad with quality Indonesian products.</p>
+        </div>
+        <div class="vmi__item">
+          <h3>Our mission</h3>
+          <ul>
+            <li>Trading at home and abroad in a professional way.</li>
+            <li>Putting safety first at every step, to keep the quality and quantity of each product.</li>
+          </ul>
+        </div>
+        <div class="vmi__item">
+          <h3>Innovation</h3>
+          <p>We work with international trade experts and local communities to bring new ideas, improve how we work and offer the best solutions.</p>
+        </div>
+      </div>
+      <div class="why">
+        <h3 class="why__title">Why choose us</h3>
+        <div class="why__item"><h4>Authentic Indonesian products</h4><p>Sourced directly from farmers, local makers and trusted manufacturers, and chosen to keep their original taste and character.</p></div>
+        <div class="why__item"><h4>Diverse commodities</h4><p>Farm, plantation, fishery and manufactured goods, so one supplier can meet different markets and needs.</p></div>
+        <div class="why__item"><h4>Reliable partners</h4><p>Close ties with local suppliers and international buyers, built on honest communication, steady quality and dependable service.</p></div>
+      </div>
     </div>
   </section>
 
@@ -478,9 +526,9 @@ html.fade-ready [data-fade].is-in > * { opacity: 1; transform: none; }
     <div class="wrap grid grid--top">
       <div class="span-6">
         <div class="section-head">
-          <p class="kicker">About us</p>
-          <h2 id="company-h">A Jakarta trading company, founded in 2023</h2>
-          <p>We aim to be a trusted, professional supplier of quality Indonesian products to buyers at home and abroad.</p>
+          <p class="kicker">Our team</p>
+          <h2 id="company-h">Company structure</h2>
+          <p>The people who buy, pack and ship every order.</p>
         </div>
         <ul class="rows">
           <li><span class="rows__name">Moammar</span><span class="rows__value">Director</span></li>
@@ -513,7 +561,7 @@ html.fade-ready [data-fade].is-in > * { opacity: 1; transform: none; }
         </div>
         <div class="span-2 footer__col"><h3>Products</h3><ul><li><a href="#spices">Spices</a></li><li><a href="#coconut">Coconut</a></li><li><a href="#brooms">Brooms</a></li><li><a href="#charcoal">Charcoal</a></li></ul></div>
         <div class="span-2 footer__col"><h3>Gallery</h3><ul><li><a href="#gallery">Photographs</a></li><li><a href="#process">Our process</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>Company</h3><ul><li><a href="#company">About us</a></li><li><a href="files/PT-Donya-Trans-Nusantara-Company-Profile.pdf" download>Company profile</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Company</h3><ul><li><a href="#about">About us</a></li><li><a href="#company">Our team</a></li><li><a href="files/PT-Donya-Trans-Nusantara-Company-Profile.pdf" download>Company profile</a></li></ul></div>
         <div class="span-3 footer__col"><h3>Contact</h3><ul><li><a href="https://wa.me/6282128592004" target="_blank" rel="noopener">WhatsApp +62 821 2859 2004</a></li><li><a href="mailto:admin@donyatransnusantara.com">admin@donyatransnusantara.com</a></li><li>DKI Jakarta, Indonesia</li></ul></div>
       </div>
       <div class="footer__legal">

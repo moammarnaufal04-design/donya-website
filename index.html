@@ -11,7 +11,7 @@
 <meta property="og:description" content="Spices, coconut products, charcoal and brooms from Indonesia, shipped by container from Jakarta.">
 <meta property="og:image" content="https://donyatransnusantara.vercel.app/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="brand/donya-globe-square.svg" type="image/svg+xml">
+<link rel="icon" href="brand/donya-globe-square.png" type="image/png">
 <meta name="theme-color" content="#025d8a">
 <meta name="site-kind" content="other">
 <meta name="page-type" content="product">
@@ -41,10 +41,10 @@
 }
 
 /* ---------- logo: the globe icon beside the name in the logo's own face (Hanken Grotesk 760, no dot after PT) */
-.nav__logo .logo-icon { height: 42px; width: auto; flex: none; }
+.nav__logo .logo-icon { height: 50px; width: auto; flex: none; }
 .nav__logo .logo-name { font: 760 15px/1.05 "Hanken Grotesk", var(--font-text); letter-spacing: 0.01em; color: var(--p-accent); white-space: nowrap; }
 .nav__logo:has(.logo-icon) { display: inline-flex; align-items: center; gap: 10px; }
-@media (max-width: 639px) { .nav__logo .logo-icon { height: 30px; } .nav__logo:has(.logo-icon) { gap: 8px; } .nav__logo .logo-name { font-size: 12.5px; white-space: nowrap; } }
+@media (max-width: 639px) { .nav__logo .logo-icon { height: 34px; } .nav__logo:has(.logo-icon) { gap: 8px; } .nav__logo .logo-name { font-size: 12.5px; white-space: nowrap; } }
 
 /* ---------- labels: a short green rule from the logo's swoosh before every section label */
 .kicker { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; font: 500 13px/1 var(--font-text); letter-spacing: .08em; text-transform: uppercase; color: var(--p-accent); }
@@ -119,7 +119,7 @@
 
 /* ---------- brand bands: the logo's globe, very faint, behind the words */
 .ground-brand { position: relative; overflow: clip; background: linear-gradient(135deg, #025d8a 0%, #014a6f 100%); }
-.ground-brand::before { content: ""; position: absolute; width: 720px; height: 520px; right: -140px; bottom: -160px; background: url(brand/donya-logo-white-icon.svg) no-repeat center / contain; opacity: .07; pointer-events: none; }
+.ground-brand::before { content: ""; position: absolute; width: 720px; height: 520px; right: -140px; bottom: -160px; background: url(brand/donya-mark-white.webp) no-repeat center / contain; opacity: .07; pointer-events: none; }
 .ground-brand > .wrap { position: relative; }
 #brooms.ground-brand, #promise.ground-brand { --ink: #ffffff; --muted: #ffffff; }
 main .ground-inverse { background: radial-gradient(120% 80% at 100% 0%, #15405c 0%, #0b2233 55%); }
@@ -165,16 +165,35 @@ main .ground-inverse { background: radial-gradient(120% 80% at 100% 0%, #15405c 
 main > section#about, main > section#company { height: auto; min-height: 100vh; min-height: 100svh; }
 main > section#about > .wrap, main > section#company > .wrap { height: auto; }
 .about__lead { max-width: 64ch; }
-.vmi { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-5); margin-top: var(--s-7); }
-.vmi__item { background: var(--surface); border-radius: 18px; padding: 28px 28px 30px; border-top: 4px solid var(--green); }
-.vmi__item h3 { font-size: 1.25rem; margin: 0 0 12px; }
-.vmi__item p, .vmi__item ul { margin: 0; color: var(--muted); }
-.vmi__item ul { padding-left: 1.1em; display: grid; gap: 8px; }
-.why { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-4) var(--s-5); margin-top: var(--s-7); padding-top: var(--s-6); border-top: 1px solid var(--line); }
-.why__title { grid-column: 1 / -1; font-size: 1.25rem; margin: 0; }
-.why__item h4 { font-size: 1rem; margin: 0 0 6px; }
+.about__more { margin: var(--s-6) 0 0; font-weight: 500; }
+/* vision on our own yard photograph, mission and innovation on the brand blue beside it */
+.vm { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); margin-top: var(--s-7); border-radius: 12px; overflow: hidden; color: #fff; }
+.vm h3, .vm p, .vm li { color: inherit; margin: 0; }
+.vm h3 { font-size: 1.125rem; font-weight: 500; }
+.vm__vision { position: relative; min-height: 520px; display: flex; align-items: flex-end; background: var(--deep); }
+.vm__vision > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 46%; }
+.vm__vision::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgb(1 40 62 / .94) 0%, rgb(1 40 62 / .78) 34%, rgb(1 40 62 / 0) 74%); }
+.vm__text { position: relative; z-index: 1; padding: 40px; }
+.vm__text p { margin-top: 12px; font-size: clamp(1.375rem, 1.9vw, 1.75rem); line-height: 1.3; letter-spacing: -.015em; max-width: 25em; }
+.vm__side { background: var(--deep); padding: 40px; display: flex; flex-direction: column; justify-content: flex-end; }
+.vm__side ul { list-style: none; margin: 8px 0 44px; padding: 0; }
+.vm__side li { padding: 16px 0; border-bottom: 1px solid rgb(255 255 255 / .22); }
+.vm__side > p { margin-top: 14px; }
+.why { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: var(--s-5); margin-top: var(--s-7); }
+.why__title { font-size: 1.5rem; margin: 0; }
+.why__item { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 5fr); gap: var(--s-5); padding: 20px 0; border-top: 1px solid var(--line); }
+.why__item h4 { font-size: 1rem; margin: 0; }
 .why__item p { margin: 0; color: var(--muted); }
-@media (max-width: 899px) { .vmi, .why { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 899px) { .vm, .why, .why__item { grid-template-columns: minmax(0, 1fr); } .why__item { gap: 6px; } .vm__side { justify-content: flex-start; } }
+/* low laptop screens: these grow with their content instead of running under the next section */
+@media (min-width: 1280px) {
+  html main > section.section:is(#brooms, #range) { height: auto; min-height: 100vh; min-height: 100svh; }
+  html main > section.section:is(#brooms, #range) > .wrap { height: auto; }
+  /* a tall photograph fills its card; the cards beside it set the height */
+  .tile__media:has(> img[src*="betel-nut"]) { position: relative; }
+  .tile__media > img[src*="betel-nut"] { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+}
+#brooms .btn-row { margin-top: 28px; }
 
 /* the close grows with what it holds, so the photo never runs over the footer links on a short laptop screen */
 footer.closing { height: auto; min-height: 100svh; }
@@ -182,8 +201,119 @@ footer.closing > .wrap { height: auto; grid-template-rows: auto auto; }
 .closing__cta > .close__media { flex: none; height: clamp(160px, 26svh, 280px); }
 @media (max-width: 639px) { .closing .footer__col:last-child { grid-column: 1 / -1; } }
 .closing a[href^="mailto"] { overflow-wrap: anywhere; }
+/* ===================== PHONE (< 640px): height follows content, tighter type, two-up grids ===================== */
+@media (max-width: 639px) {
+  html main > section.section:not(.hero), html footer.closing { height: auto; min-height: 0; }
+  html main > section.section:not(.hero) { padding-top: 40px; padding-bottom: calc(40px + var(--bar)); scroll-margin-top: var(--nav, 56px); }
+  html main > section.section:not(.hero) > .wrap { height: auto; }
+    main h2 { font-size: 26px; line-height: 1.12; }
+  .section-head p:not(.kicker), .about__lead { font-size: 15.5px; line-height: 1.5; }
+  .kicker { font-size: 12px; }
+  /* about */
+  .vm { margin-top: 24px; }
+  .vm__vision { min-height: 400px; }
+  .vm__text, .vm__side { padding: 22px 20px 24px; }
+  .vm h3 { font-size: 15px; }
+  .vm__text p { font-size: 19px; margin-top: 8px; }
+  .vm__side li, .vm__side > p, .why__item p { font-size: 15px; }
+  .vm__side li { padding: 12px 0; }
+  .vm__side ul { margin: 4px 0 28px; }
+  .why { margin-top: 32px; gap: 12px; }
+  .why__item { padding: 14px 0; }
+  .why__title { font-size: 20px; }
+  /* product groups: two small cards a row, the name and specs under a square photo */
+  #range .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 20px !important; }
+  #range .grid > .cat { grid-column: auto; aspect-ratio: 3 / 4; border-radius: 14px; }
+  .cat__text { left: 12px; right: 12px; bottom: 12px; gap: 3px; }
+  .cat__text h3 { font-size: 18px; }
+  .cat__text > span { font-size: 12px; line-height: 1.3; }
+  .cat__count { top: 10px; left: 10px; font-size: 10px; padding: 6px 8px; }
+  .g2 .grid { row-gap: 10px; column-gap: 10px; }
+  .pcard { padding: 6px 6px 12px; gap: 8px; border-radius: 14px; }
+  .pcard .tile__media { min-height: 0; aspect-ratio: 1 / 1; border-radius: 10px; flex: none; }
+  .pcard .tile__head, .pcard .chips { padding-inline: 4px; }
+  .pcard h3 { font-size: 15px; line-height: 1.2; }
+  .chips { gap: 4px; }
+  .chips li { font-size: 11px; padding: 4px 7px; }
+  #charcoal .grid > .pcard { grid-column: auto / span 6; }
+  #charcoal .grid > .pcard:nth-child(odd of .pcard):nth-last-child(1 of .pcard) { grid-column: 1 / -1; }
+  #charcoal .grid > .pcard:nth-child(odd of .pcard):nth-last-child(1 of .pcard) .tile__media { aspect-ratio: 16 / 9; }
+  /* brooms and team: photo smaller */
+  #brooms .pl-photo, #company .pl-photo { margin-top: 24px; }
+  #brooms .pl-photo img, #company .pl-photo img { aspect-ratio: 4 / 3; height: auto; object-fit: cover; }
+  /* gallery: three across, filters in one swipeable row */
+  .gfilters { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: calc(-1 * var(--gut, 24px)); padding-inline: var(--gut, 24px); }
+  .gfilters::-webkit-scrollbar { display: none; }
+  .gfilter { flex: none; height: 40px; padding: 0 14px; font-size: 14px; }
+  .gallery { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-top: 16px; }
+  .gallery__item { border-radius: 8px; }
+  /* the statement band */
+  #promise { padding-top: 56px !important; padding-bottom: calc(56px + var(--bar)) !important; }
+  #promise .mo-wh__text { font-size: 24px; line-height: 1.25; }
+  /* team list */
+  :is(#brooms, #company) .rows li { grid-template-columns: 7.5em minmax(0, 1fr); font-size: 14.5px; padding-block: 12px; }
+  :is(#brooms, #company) .rows .rows__value { max-width: none; width: auto; }
+  #promise .kicker { margin-bottom: 14px; }
+  /* footer */
+  .closing__cta > .close__media { height: 150px; }
+  footer.closing h2 { font-size: 26px; }
+  footer.closing .t-lead { font-size: 15px; }
+  html footer.closing { padding-top: 40px; padding-bottom: calc(32px + var(--bar)); }
+  html footer.closing > .wrap { display: flex; flex-direction: column; gap: 40px; }
+  footer.closing .closing__cta { gap: 20px; }
+  footer.closing .closing__links > .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 16px; }
+  footer.closing .closing__links > .grid > * { grid-column: auto; }
+  footer.closing .closing__links > .grid > .stack-4, footer.closing .closing__links > .grid > .footer__col:last-child { grid-column: 1 / -1; }
+  .footer__col h3 { font-size: 13px; margin-bottom: 8px; }
+  .footer__col li a { font-size: 14px; }
+}
+/* ===================== "Desktop site" on a phone and portrait tablets: no screen-tall empty sections ===================== */
+@media (min-width: 640px) and (max-width: 1279px) and (orientation: portrait) {
+  html main > section.section:not(.hero), html footer.closing { height: auto; min-height: 0; }
+  html main > section.section:not(.hero) > .wrap, html footer.closing > .wrap { height: auto; }
+  html main > section.section:not(.hero) { padding-top: calc(var(--nav, 72px) + 56px); padding-bottom: calc(72px + var(--bar)); }
+  main > section.hero.hero--slides { height: auto; min-height: min(100svh, 1100px); }
+  .closing__cta > .close__media { flex: none; height: 260px; }
+  html main > section#about, html main > section#company { min-height: 0; }
+  /* four across: groups and products */
+  #range .grid > .cat { grid-column: auto / span 3; aspect-ratio: 3 / 4; }
+  .g2 .grid > .tile.pcard { grid-column: auto / span 3; }
+  .g2 .grid > .tile.pcard:nth-child(odd of .tile):nth-last-child(1 of .tile) { grid-column: auto / span 3; }
+  #charcoal .grid > .pcard { grid-column: auto / span 4; }
+  .pcard .tile__media { min-height: 0; aspect-ratio: 1 / 1; flex: none; }
+  .pcard h3 { font-size: 16px; }
+  .chips li { font-size: 12px; padding: 5px 8px; }
+  .gallery { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  /* two-group sections: groups one under the other, each as tall as its cards */
+  html body main > section.section.g2 > .wrap.wrap { display: flex; flex-direction: column; gap: 16px; height: auto; }
+  html main > section.g2 > .wrap > .group { min-height: 0; height: auto; }
+  html main > section.g2 > .wrap > .group > .grid { flex: none; align-content: start; grid-template-rows: none; grid-auto-rows: auto; }
+  html main > section.g2 .grid > .tile { align-self: start; }
+  /* side photographs: a wide crop, not a full-height block */
+  :is(#brooms, #company) .pl-photo { margin-top: 40px; }
+  :is(#brooms, #company) .pl-photo img { aspect-ratio: 16 / 9; height: auto; width: 100%; object-fit: cover; }
+}
+/* the order steps as plain photographs with their words on them: phones, and portrait screens up to 1279 */
+@media (max-width: 639px), (max-width: 1279px) and (orientation: portrait) {
+  #process .mo-ph { display: grid; gap: 20px; }
+  #process .mo-ph__head { display: grid; gap: 10px; }
+  #process .mo-ph__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; counter-reset: step; }
+  #process .mo-ph__ch { position: relative; border-radius: 16px; overflow: clip; color: #fff; isolation: isolate; counter-increment: step; }
+  #process .mo-ph__pic { margin: 0; }
+  #process .mo-ph__pic > img { display: block; width: 100%; aspect-ratio: 4 / 3; height: auto; object-fit: cover; }
+  #process .mo-ph__ch::after { content: ""; position: absolute; inset: 0; z-index: 0; background: linear-gradient(0deg, rgb(1 50 76 / .95) 0%, rgb(1 50 76 / .75) 38%, rgb(2 93 138 / 0) 70%); }
+  #process .mo-ph__ch > h3, #process .mo-ph__ch > p { position: absolute; left: 16px; right: 16px; z-index: 1; margin: 0; color: #fff; }
+  #process .mo-ph__ch > h3 { bottom: 64px; font-size: 19px; font-weight: 500; }
+  #process .mo-ph__ch > h3::before { content: "0" counter(step) "  "; color: var(--green); font-variant-numeric: tabular-nums; white-space: pre; }
+  #process .mo-ph__ch > p { bottom: 16px; font-size: 14px; line-height: 1.4; color: rgb(255 255 255 / .88); max-height: 2.8em; overflow: hidden; }
+}
+@media (min-width: 640px) and (max-width: 1279px) and (orientation: portrait) {
+  #process .mo-ph__list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  #process .mo-ph__pic > img { aspect-ratio: 3 / 4; }
+}
+
 a.cat:focus-visible { outline: 3px solid var(--green) !important; outline-offset: 4px; }
-.footer-logo { display: block; width: 76px; height: auto; }
+.footer-logo { display: block; box-sizing: border-box; width: 92px; height: auto; padding: 7px 8px; background: #fff; border-radius: 10px; }
 .footer__mark:has(.footer-logo) { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; }
 .footer-name { font: 760 17px/1.1 "Hanken Grotesk", var(--font-text); letter-spacing: 0.01em; color: #fff; }
 
@@ -213,7 +343,7 @@ html.fade-ready [data-fade].is-in > * { opacity: 1; transform: none; }
 <header class="nav">
   <div class="wrap nav__bar">
     <a class="skip-link" href="#top">Skip to content</a>
-    <a class="nav__logo" href="#top" aria-label="PT DONYA TRANS NUSANTARA, home"><img class="logo-icon" src="brand/donya-globe.svg" alt="" width="289" height="230"><span class="logo-name">PT DONYA TRANS NUSANTARA</span></a>
+    <a class="nav__logo" href="#top" aria-label="PT DONYA TRANS NUSANTARA, home"><img class="logo-icon" src="brand/donya-globe.png" alt="" width="289" height="230"><span class="logo-name">PT DONYA TRANS NUSANTARA</span></a>
     <nav class="nav__links" aria-label="Main">
       <div class="nav__item">
         <a class="nav__link" href="#range">Products <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
@@ -246,6 +376,7 @@ html.fade-ready [data-fade].is-in > * { opacity: 1; transform: none; }
       </div>
       <div class="nav__item"><a class="nav__link" href="#gallery">Gallery</a></div>
       <div class="nav__item"><a class="nav__link" href="#about">About</a></div>
+      <div class="nav__item"><a class="nav__link" href="legal.html">Legality</a></div>
       <div class="nav__item"><a class="nav__link" href="#contact">Contact</a></div>
     </nav>
     <div class="nav__actions">
@@ -291,29 +422,33 @@ html.fade-ready [data-fade].is-in > * { opacity: 1; transform: none; }
         <h2 id="about-h">A Jakarta trading company, founded in 2023</h2>
         <p class="about__lead">Indonesia is rich in natural resources, and its spices, coconut, coffee and cocoa are sought by trading companies around the world for their variety and quality. PT DONYA TRANS NUSANTARA brings these products from Indonesian growers to buyers at home and abroad.</p>
       </div>
-      <div class="vmi">
-        <div class="vmi__item">
-          <h3>Our vision</h3>
-          <p>To become a trusted and professional trading company and supplier, serving customers at home and abroad with quality Indonesian products.</p>
+      <div class="vm">
+        <div class="vm__vision">
+          <img src="images/about-yard.webp" alt="A forklift and a pallet of sacks in our loading yard" width="1200" height="1600" loading="lazy">
+          <div class="vm__text">
+            <h3>Our vision</h3>
+            <p>To become a trusted and professional trading company and supplier, serving customers at home and abroad with quality Indonesian products.</p>
+          </div>
         </div>
-        <div class="vmi__item">
+        <div class="vm__side">
           <h3>Our mission</h3>
           <ul>
             <li>Trading at home and abroad in a professional way.</li>
             <li>Putting safety first at every step, to keep the quality and quantity of each product.</li>
           </ul>
-        </div>
-        <div class="vmi__item">
           <h3>Innovation</h3>
           <p>We work with international trade experts and local communities to bring new ideas, improve how we work and offer the best solutions.</p>
         </div>
       </div>
       <div class="why">
         <h3 class="why__title">Why choose us</h3>
-        <div class="why__item"><h4>Authentic Indonesian products</h4><p>Sourced directly from farmers, local makers and trusted manufacturers, and chosen to keep their original taste and character.</p></div>
-        <div class="why__item"><h4>Diverse commodities</h4><p>Farm, plantation, fishery and manufactured goods, so one supplier can meet different markets and needs.</p></div>
-        <div class="why__item"><h4>Reliable partners</h4><p>Close ties with local suppliers and international buyers, built on honest communication, steady quality and dependable service.</p></div>
+        <div class="why__list">
+          <div class="why__item"><h4>Authentic Indonesian products</h4><p>Sourced directly from farmers, local makers and trusted manufacturers, and chosen to keep their original taste and character.</p></div>
+          <div class="why__item"><h4>Diverse commodities</h4><p>Farm, plantation, fishery and manufactured goods, so one supplier can meet different markets and needs.</p></div>
+          <div class="why__item"><h4>Reliable partners</h4><p>Close ties with local suppliers and international buyers, built on honest communication, steady quality and dependable service.</p></div>
+        </div>
       </div>
+      <p class="about__more"><a class="link" href="legal.html">See our legality, supplier certification and export documents</a></p>
     </div>
   </section>
 
@@ -345,9 +480,9 @@ html.fade-ready [data-fade].is-in > * { opacity: 1; transform: none; }
           <!-- PRODUCT: Cloves -->
           <article class="tile tile--portrait pcard span-3"><div class="tile__media"><img width="800" height="1000" src="images/cloves.webp" alt="Dried whole cloves" loading="lazy"></div><div class="tile__head"><h3>Cloves</h3></div><ul class="chips"><li>Moisture max 12%</li><li>Hand-picked, sun-dried</li></ul></article>
           <!-- PRODUCT: Nutmeg -->
-          <article class="tile tile--portrait pcard span-3"><div class="tile__media"><img width="800" height="1000" src="images/nutmeg.webp" alt="A nutmeg seed still wrapped in its red mace" loading="lazy"></div><div class="tile__head"><h3>Nutmeg</h3></div><ul class="chips"><li>Moisture max 10%</li><li>ABCD and BWP grades</li></ul></article>
+          <article class="tile tile--portrait pcard span-3"><div class="tile__media"><img width="640" height="800" src="images/nutmeg.webp?v=2" alt="A pile of whole dried nutmegs" loading="lazy"></div><div class="tile__head"><h3>Nutmeg</h3></div><ul class="chips"><li>Moisture max 10%</li><li>ABCD and BWP grades</li></ul></article>
           <!-- PRODUCT: Mace -->
-          <article class="tile tile--portrait pcard span-3"><div class="tile__media"><img width="800" height="1000" src="images/mace.webp" alt="An open sack of dried mace" loading="lazy"></div><div class="tile__head"><h3>Mace</h3></div><ul class="chips"><li>Moisture max 10%</li><li>Whole and broken blades</li></ul></article>
+          <article class="tile tile--portrait pcard span-3"><div class="tile__media"><img width="800" height="1000" src="images/mace.webp?v=2" alt="Whole dried orange mace blades" loading="lazy"></div><div class="tile__head"><h3>Mace</h3></div><ul class="chips"><li>Moisture max 10%</li><li>Whole and broken blades</li></ul></article>
           <!-- PRODUCT: Cinnamon -->
           <article class="tile tile--portrait pcard span-3"><div class="tile__media"><img width="546" height="683" src="images/cinnamon.webp" alt="Rolled cassia cinnamon sticks" loading="lazy"></div><div class="tile__head"><h3>Cinnamon</h3></div><ul class="chips"><li>Moisture max 13.5%</li><li>Cassia vera sticks</li></ul></article>
         </div>
@@ -375,9 +510,9 @@ html.fade-ready [data-fade].is-in > * { opacity: 1; transform: none; }
         </div>
         <div class="grid" data-fade>
           <!-- PRODUCT: Husked coconut -->
-          <article class="tile tile--portrait pcard span-3"><div class="tile__media"><img width="614" height="768" src="images/husked-coconut.webp" alt="A mature husked coconut on a woven mat" loading="lazy"></div><div class="tile__head"><h3>Husked coconut</h3></div><ul class="chips"><li>Mature nuts</li><li>Semi-husked, from 600 g</li></ul></article>
+          <article class="tile tile--portrait pcard span-3"><div class="tile__media"><img width="800" height="1000" src="images/husked-coconut.webp?v=2" alt="Semi-husked coconuts stacked with the fibre tuft left on top" loading="lazy"></div><div class="tile__head"><h3>Husked coconut</h3></div><ul class="chips"><li>Mature nuts</li><li>Semi-husked, from 600 g</li></ul></article>
           <!-- PRODUCT: Edible copra -->
-          <article class="tile tile--portrait pcard span-3"><div class="tile__media"><img width="614" height="768" src="images/copra.webp" alt="Pieces of dried copra in a heap" loading="lazy"></div><div class="tile__head"><h3>Edible copra</h3></div><ul class="chips"><li>Moisture max 6%</li><li>Oil from 65%</li></ul></article>
+          <article class="tile tile--portrait pcard span-3"><div class="tile__media"><img width="720" height="900" src="images/copra.webp?v=2" alt="White dried copra cups from our supply" loading="lazy"></div><div class="tile__head"><h3>Edible copra</h3></div><ul class="chips"><li>Moisture max 6%</li><li>Oil from 65%</li></ul></article>
           <!-- PRODUCT: Coconut sugar -->
           <article class="tile tile--portrait pcard span-3"><div class="tile__media"><img width="720" height="900" src="images/coconut-sugar.webp" alt="Granulated coconut sugar in a wooden bowl held in a hand" loading="lazy"></div><div class="tile__head"><h3>Coconut sugar</h3></div><ul class="chips"><li>Moisture max 3%</li><li>Granulated</li></ul></article>
           <!-- PRODUCT: Palm sugar -->
@@ -386,7 +521,7 @@ html.fade-ready [data-fade].is-in > * { opacity: 1; transform: none; }
       </div>
       <div class="grid" data-fade>
         <!-- PRODUCT: Cocopeat -->
-        <article class="tile tile--portrait pcard span-3"><div class="tile__media"><img width="800" height="1000" src="images/cocopeat.webp" alt="A pressed block of cocopeat" loading="lazy"></div><div class="tile__head"><h3>Cocopeat</h3></div><ul class="chips"><li>Moisture max 20%</li><li>Pressed 5 kg blocks</li></ul></article>
+        <article class="tile tile--portrait pcard span-3"><div class="tile__media"><img width="800" height="1000" src="images/cocopeat.webp?v=2" alt="Two pressed cocopeat blocks on loose cocopeat" loading="lazy"></div><div class="tile__head"><h3>Cocopeat</h3></div><ul class="chips"><li>Moisture max 20%</li><li>Pressed 5 kg blocks</li></ul></article>
         <!-- PRODUCT: Cocofiber -->
         <article class="tile tile--portrait pcard span-3"><div class="tile__media"><img width="800" height="1000" src="images/cocofiber.webp" alt="A pressed bale of coconut fibre" loading="lazy"></div><div class="tile__head"><h3>Cocofiber</h3></div><ul class="chips"><li>Moisture max 20%</li><li>Fibre 15 to 30 cm, baled</li></ul></article>
         <!-- PRODUCT: Coco bristle -->
@@ -444,7 +579,7 @@ html.fade-ready [data-fade].is-in > * { opacity: 1; transform: none; }
           <!-- PRODUCT: Cacao -->
           <article class="tile pcard span-4"><div class="tile__media"><img width="1000" height="750" src="images/cacao.webp" alt="Cocoa beans drying in the sun" loading="lazy"></div><div class="tile__head"><h3>Cacao</h3></div><ul class="chips"><li>Moisture max 7.5%</li><li>Fermented, sun-dried</li></ul></article>
           <!-- PRODUCT: Betel nut -->
-          <article class="tile pcard span-4"><div class="tile__media"><img width="1000" height="750" src="images/betel-nut.webp" alt="Dried split areca nuts" loading="lazy"></div><div class="tile__head"><h3>Betel nut</h3></div><ul class="chips"><li>Moisture max 7%</li><li>Whole or split</li></ul></article>
+          <article class="tile pcard span-4"><div class="tile__media"><img width="800" height="1204" src="images/betel-nut.webp?v=3" alt="Split areca nuts showing their white and brown grain" loading="lazy"></div><div class="tile__head"><h3>Betel nut</h3></div><ul class="chips"><li>Moisture max 7%</li><li>Whole or split</li></ul></article>
         </div>
       </div>
     </div>
@@ -556,18 +691,18 @@ html.fade-ready [data-fade].is-in > * { opacity: 1; transform: none; }
     <div class="closing__links">
       <div class="grid">
         <div class="span-3 stack-4">
-          <a class="footer__mark" href="#top" aria-label="PT DONYA TRANS NUSANTARA, home"><img class="footer-logo" src="brand/donya-globe.svg" alt="" width="289" height="230" loading="lazy"><span class="footer-name">PT DONYA TRANS NUSANTARA</span></a>
+          <a class="footer__mark" href="#top" aria-label="PT DONYA TRANS NUSANTARA, home"><img class="footer-logo" src="brand/donya-globe.png" alt="" width="289" height="230" loading="lazy"><span class="footer-name">PT DONYA TRANS NUSANTARA</span></a>
           <p class="footer__lede">Indonesian goods, shipped from Jakarta since 2023.</p>
         </div>
         <div class="span-2 footer__col"><h3>Products</h3><ul><li><a href="#spices">Spices</a></li><li><a href="#coconut">Coconut</a></li><li><a href="#brooms">Brooms</a></li><li><a href="#charcoal">Charcoal</a></li></ul></div>
         <div class="span-2 footer__col"><h3>Gallery</h3><ul><li><a href="#gallery">Photographs</a></li><li><a href="#process">Our process</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>Company</h3><ul><li><a href="#about">About us</a></li><li><a href="#company">Our team</a></li><li><a href="files/PT-Donya-Trans-Nusantara-Company-Profile.pdf" download>Company profile</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Company</h3><ul><li><a href="#about">About us</a></li><li><a href="#company">Our team</a></li><li><a href="legal.html">Legality</a></li><li><a href="files/PT-Donya-Trans-Nusantara-Company-Profile.pdf" download>Company profile</a></li></ul></div>
         <div class="span-3 footer__col"><h3>Contact</h3><ul><li><a href="https://wa.me/6282128592004" target="_blank" rel="noopener">WhatsApp +62 821 2859 2004</a></li><li><a href="mailto:admin@donyatransnusantara.com">admin@donyatransnusantara.com</a></li><li>DKI Jakarta, Indonesia</li></ul></div>
       </div>
       <div class="footer__legal">
         <span>&copy; 2026 PT DONYA TRANS NUSANTARA</span>
         <div class="socials"></div>
-        <a class="credits" href="credits.html">Some photographs via Wikimedia Commons and Openverse</a>
+        <a class="credits" href="credits.html">Some photographs via Wikimedia Commons, Openverse and Pexels</a>
       </div>
     </div>
   </div>
@@ -582,6 +717,7 @@ html.fade-ready [data-fade].is-in > * { opacity: 1; transform: none; }
   <button class="viewer__btn viewer__btn--prev" type="button" aria-label="Previous photograph">&#8249;</button>
   <button class="viewer__btn viewer__btn--next" type="button" aria-label="Next photograph">&#8250;</button>
 </dialog>
+<script>if (matchMedia("(max-width: 639px), (max-width: 1279px) and (orientation: portrait)").matches) document.querySelectorAll('[data-moment="photo-chapters"]').forEach(function (s) { s.removeAttribute("data-moment"); });</script>
 <script type="module" src="assets/system.js"></script>
 <script type="module" src="assets/motion/motion.js"></script>
 <script type="module" src="assets/layout/layout.js"></script>

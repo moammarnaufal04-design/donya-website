@@ -45,16 +45,24 @@
 .nav__logo:has(.logo-icon) { display: inline-flex; align-items: center; gap: 10px; }
 @media (max-width: 639px) { .nav__logo .logo-icon { height: 34px; } .nav__logo:has(.logo-icon) { gap: 8px; } .nav__logo .logo-name { font-size: 12.5px; white-space: nowrap; } }
 
+/* narrow laptops and tablets: the profile link would run into the menu; it is also in the hero and the footer */
+@media (min-width: 1024px) and (max-width: 1199px) { .nav__actions > .nav__link { display: none; } }
+
 /* ---------- labels: a short green rule from the logo's swoosh before every section label */
 .kicker { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; font: 500 13px/1 var(--font-text); letter-spacing: .08em; text-transform: uppercase; color: var(--p-accent); }
 .kicker::before { content: ""; width: 28px; height: 3px; border-radius: 2px; background: var(--green); }
 :is(main .ground-brand, main .ground-inverse, .hero--slides) .kicker { color: #ffffff; }
 .section-head > .kicker + h2 { margin-top: var(--s-3); }
 
-/* ---------- hero: three photographs that change every 5 seconds under a blue shade */
-.hero--slides { background: var(--deep); color: #fff; --ink: #fff; --muted: #fff; overflow: clip; }
-.hero--slides > .hero__slide { opacity: 0; transition: opacity 1400ms ease; }
-.hero--slides > .hero__slide.is-on { opacity: 1; }
+/* ---------- hero: three photographs that change every 6 seconds under a blue shade; each fades in over the one before
+   while it settles slowly from a slight zoom. --from: the side it drifts in from */
+.hero--slides { background: var(--deep); color: #fff; --ink: #fff; --muted: #fff; overflow: clip; isolation: isolate; }
+.hero--slides > .hero__slide { opacity: 0; z-index: -2; --from: 2.5%; }
+.hero--slides > .hero__slide:nth-of-type(2) { --from: -2.5%; }
+.hero--slides > .hero__slide:is(.is-on, .is-out) { opacity: 1; transition: opacity 1800ms cubic-bezier(.45, 0, .25, 1); animation: hero-settle 9s cubic-bezier(.2, .5, .3, 1) both; }
+.hero--slides > .hero__slide.is-on { z-index: -1; }
+.hero--slides.is-paused > .hero__slide { animation-play-state: paused; }
+@keyframes hero-settle { from { transform: scale(1.12) translate3d(var(--from), 0, 0); } to { transform: none; } }
 .hero--slides::after { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
   background: linear-gradient(90deg, rgb(1 62 94 / 1) 0%, rgb(2 93 138 / .88) 30%, rgb(2 93 138 / .5) 55%, rgb(2 93 138 / 0) 82%),
               linear-gradient(0deg, rgb(1 40 62 / .85) 0%, rgb(1 40 62 / 0) 38%); }
@@ -81,14 +89,18 @@
 .hero__pause { width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgb(255 255 255 / .5); background: rgb(1 40 62 / .4); color: #fff; display: grid; place-items: center; cursor: pointer; }
 @media (max-width: 1023px) { .hero--slides .hero__facts { display: none; } }
 @media (max-width: 639px) { .hero--slides .btn-row .btn--secondary, .hero--slides .hero__text > .kicker { display: none; } }
-@media (max-width: 639px) {
+@media (max-width: 1023px) {
   .hero--slides, .hero--slides[data-tone] { background: var(--deep); color: #fff; --ink: #fff; --muted: #fff; }
-  .hero--slides > .hero__slide { top: var(--nav, 56px); bottom: 0; height: auto; }
-  .hero--slides::after { background: linear-gradient(0deg, rgb(1 62 94 / 1) 0%, rgb(2 93 138 / .9) 45%, rgb(2 93 138 / .35) 75%, rgb(2 93 138 / .1) 100%); }
+  /* the photograph fills the upper two thirds and melts into the blue behind the words: no edge between them */
+  .hero--slides > .hero__slide { top: 0; bottom: auto; height: 70%; object-position: var(--phone, 60%) 50%; }
+  .hero--slides > .hero__slide:nth-of-type(3) { --phone: 76%; }
+  .hero--slides::after { background: linear-gradient(0deg, rgb(1 50 76) 0%, rgb(1 62 94) 36%, rgb(1 62 94 / .86) 46%, rgb(1 62 94 / .5) 58%, rgb(1 62 94 / .16) 72%, rgb(1 62 94 / 0) 84%); }
+}
+@media (max-width: 639px) {
   .hero__dots { bottom: auto; top: -56px; right: 0; gap: 2px; }
   .hero__dot::before { width: 18px; }
 }
-@media (prefers-reduced-motion: reduce) { .hero--slides > .hero__slide { transition: none; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .hero--slides > .hero__slide:is(.is-on, .is-out) { transition: none; animation: none; } }
 
 /* ---------- product cards: white cards with the specs as small chips */
 .pcard { background: #fff; border-radius: 18px; padding: 10px 10px 18px; gap: 14px; box-shadow: 0 1px 2px rgb(12 34 50 / .06), 0 10px 30px rgb(12 34 50 / .07); transition: transform 300ms var(--ease, ease), box-shadow 300ms var(--ease, ease); }
@@ -159,6 +171,7 @@ main .ground-inverse { background: radial-gradient(120% 80% at 100% 0%, #15405c 
 
 .closing .footer__col h3 { color: #ffffff; }
 .closing .kicker { color: #ffffff; }
+.footer__legal .credits { font-size: 12px; }
 /* ===================== every section is as tall as what it holds, at every width: nothing overlaps, nothing is left empty.
    Only the pinned order steps (#process) on laptops keep the screen-tall frame their motion needs. Change --sec to breathe more or less. */
 :root { --sec: 80px; }
@@ -336,7 +349,7 @@ html.fade-ready [data-fade].is-in > * { opacity: 1; transform: none; }
 <body>
 <!-- kind: product (an Indonesian general trading and export company)
      look: the logo's blue #025D8A, its green #76B62E for small accents, type Archivo; hero of three photographs that
-     change every 5 seconds under a blue shade (asked for by the client); nav-mega, close-photo, footer on navy;
+     change every 6 seconds under a blue shade (asked for by the client); nav-mega, close-photo, footer on navy;
      moments photo-chapters (#process) and word-highlight (#promise); a gallery of the company's own photographs.
      HOW TO EDIT A PRODUCT: every product is one <article class="tile pcard"> block below, under a
      "PRODUCT:" comment. Change the name in <h3>, each spec in its own <li> under <ul class="chips"> (the first chip
@@ -486,18 +499,18 @@ html.fade-ready [data-fade].is-in > * { opacity: 1; transform: none; }
           <!-- PRODUCT: Mace -->
           <article class="tile tile--portrait pcard span-3"><div class="tile__media"><img width="800" height="1000" src="images/mace.webp?v=2" alt="Whole dried orange mace blades" loading="lazy"></div><div class="tile__head"><h3>Mace</h3></div><ul class="chips"><li>Moisture max 10%</li><li>Whole and broken blades</li></ul></article>
           <!-- PRODUCT: Cinnamon -->
-          <article class="tile tile--portrait pcard span-3"><div class="tile__media"><img width="546" height="683" src="images/cinnamon.webp" alt="Rolled cassia cinnamon sticks" loading="lazy"></div><div class="tile__head"><h3>Cinnamon</h3></div><ul class="chips"><li>Moisture max 13.5%</li><li>Cassia vera sticks</li></ul></article>
+          <article class="tile tile--portrait pcard span-3"><div class="tile__media"><img width="900" height="900" src="images/cinnamon.webp?v=2" alt="Rolled cinnamon sticks, stacked" loading="lazy"></div><div class="tile__head"><h3>Cinnamon</h3></div><ul class="chips"><li>Moisture max 13.5%</li><li>Cassia vera sticks</li></ul></article>
         </div>
       </div>
       <div class="grid" data-fade>
         <!-- PRODUCT: Black and white pepper -->
-        <article class="tile tile--portrait pcard span-3"><div class="tile__media"><img width="720" height="901" src="images/pepper.webp" alt="Black, white and red peppercorns on a wooden board" loading="lazy"></div><div class="tile__head"><h3>Black and white pepper</h3></div><ul class="chips"><li>Moisture max 12%</li><li>Black 500 to 550 g/l</li></ul></article>
+        <article class="tile tile--portrait pcard span-3"><div class="tile__media"><img width="900" height="900" src="images/pepper.webp?v=2" alt="A heap of black and white peppercorns" loading="lazy"></div><div class="tile__head"><h3>Black and white pepper</h3></div><ul class="chips"><li>Moisture max 12%</li><li>Black 500 to 550 g/l</li></ul></article>
         <!-- PRODUCT: Ginger -->
-        <article class="tile tile--portrait pcard span-3"><div class="tile__media"><img width="546" height="683" src="images/ginger.webp" alt="A ginger root and fresh slices on a wooden table" loading="lazy"></div><div class="tile__head"><h3>Ginger</h3></div><ul class="chips"><li>Moisture max 10% (dried)</li><li>Fresh or dried slices</li></ul></article>
+        <article class="tile tile--portrait pcard span-3"><div class="tile__media"><img width="900" height="900" src="images/ginger.webp?v=2" alt="A pile of fresh ginger roots" loading="lazy"></div><div class="tile__head"><h3>Ginger</h3></div><ul class="chips"><li>Moisture max 10% (dried)</li><li>Fresh or dried slices</li></ul></article>
         <!-- PRODUCT: Turmeric -->
         <article class="tile tile--portrait pcard span-3"><div class="tile__media"><img width="720" height="900" src="images/turmeric.webp" alt="A heap of turmeric roots" loading="lazy"></div><div class="tile__head"><h3>Turmeric</h3></div><ul class="chips"><li>Moisture max 10%</li><li>Dried fingers</li></ul></article>
         <!-- PRODUCT: Vanilla beans -->
-        <article class="tile tile--portrait pcard span-3"><div class="tile__media"><img width="720" height="900" src="images/vanilla.webp" alt="A bowl of cured black vanilla beans" loading="lazy"></div><div class="tile__head"><h3>Vanilla beans</h3></div><ul class="chips"><li>Moisture 25 to 35%</li><li>Beans 14 to 20 cm</li></ul></article>
+        <article class="tile tile--portrait pcard span-3"><div class="tile__media"><img width="900" height="900" src="images/vanilla.webp?v=2" alt="Cured vanilla beans tied in a neat bundle" loading="lazy"></div><div class="tile__head"><h3>Vanilla beans</h3></div><ul class="chips"><li>Moisture 25 to 35%</li><li>Beans 14 to 20 cm</li></ul></article>
       </div>
     </div>
   </section>
@@ -566,7 +579,7 @@ html.fade-ready [data-fade].is-in > * { opacity: 1; transform: none; }
         <p class="t-label">Charcoal and carbon</p>
         <div class="grid" data-fade>
           <!-- PRODUCT: Coco charcoal briquette -->
-          <article class="tile pcard span-4"><div class="tile__media"><img width="900" height="675" src="images/briquette.webp" alt="Charcoal glowing red in a clay brazier" loading="lazy"></div><div class="tile__head"><h3>Coco charcoal briquette</h3></div><ul class="chips"><li>Moisture max 5%</li><li>25 mm cubes</li><li>Ash max 2.5%</li></ul></article>
+          <article class="tile pcard span-4"><div class="tile__media"><img width="1200" height="900" src="images/briquette.webp?v=2" alt="Cube charcoal briquettes glowing red" loading="lazy"></div><div class="tile__head"><h3>Coco charcoal briquette</h3></div><ul class="chips"><li>Moisture max 5%</li><li>25 mm cubes</li><li>Ash max 2.5%</li></ul></article>
           <!-- PRODUCT: Wood charcoal -->
           <article class="tile pcard span-4"><div class="tile__media"><img width="900" height="675" src="images/wood-charcoal.webp" alt="Lumps of hardwood charcoal in a metal bowl" loading="lazy"></div><div class="tile__head"><h3>Wood charcoal</h3></div><ul class="chips"><li>Moisture max 8%</li><li>Hardwood lumps</li><li>Fixed carbon from 75%</li></ul></article>
           <!-- PRODUCT: Activated carbon -->
@@ -704,7 +717,7 @@ html.fade-ready [data-fade].is-in > * { opacity: 1; transform: none; }
       <div class="footer__legal">
         <span>&copy; 2026 PT DONYA TRANS NUSANTARA</span>
         <div class="socials"></div>
-        <a class="credits" href="credits.html">Some photographs via Wikimedia Commons, Openverse and Pexels</a>
+        <a class="credits" href="credits.html">Credits</a>
       </div>
     </div>
   </div>

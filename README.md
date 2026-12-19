@@ -31,9 +31,9 @@ Catatan:
 ## Galeri, banner, dan company profile
 
 - **Tambah foto galeri:** taruh foto di `images/gallery/`, lalu salin satu baris `<button class="gallery__item" ...>`. Isi `data-cat` dengan `stuffing`, `warehouse`, atau `products`.
-- **Foto banner:** tiga file `images/hero-1.webp`, `hero-2.webp`, dan `hero-3.webp`. Foto berganti tiap 5 detik. Ganti filenya dengan ukuran 1920x1080 kalau mau.
+- **Foto banner:** tiga file `images/hero-1.webp`, `hero-2.webp`, dan `hero-3.webp`. Foto berganti tiap 6 detik. Ganti filenya dengan ukuran 1920x1080 kalau mau.
 - **Company profile (PDF):** file `files/PT-Donya-Trans-Nusantara-Company-Profile.pdf`. Untuk memperbarui, upload PDF baru dengan nama yang persis sama.
-- Kalau memakai foto stok baru, tambahkan juga sumber dan lisensinya di `credits.html`.
+- Foto stok baru: pilih yang bebas tanpa wajib kredit (Pexels, Unsplash, CC0). Foto berlisensi CC BY atau CC BY-SA wajib dicatat di `credits.html`.
 - Tulis "PT DONYA TRANS NUSANTARA" tanpa titik setelah PT.
 
 ## Keamanan dan cache (`vercel.json`)

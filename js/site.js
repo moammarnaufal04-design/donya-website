@@ -1,5 +1,5 @@
 // PT DONYA TRANS NUSANTARA: the page's own behaviour.
-// 1. hero photographs change every 5 seconds (dots to choose, a pause button; still under reduced motion)
+// 1. hero photographs change every 6 seconds, each fading in over the one before (dots to choose, a pause button; still under reduced motion)
 // 2. gallery filters and a full-screen viewer
 // 3. blocks marked data-fade fade in as they enter the screen and out as they leave it
 
@@ -12,16 +12,24 @@ const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const slides = [...hero.querySelectorAll('.hero__slide')];
     const dots = [...hero.querySelectorAll('.hero__dot')];
     const pause = hero.querySelector('.hero__pause');
-    let i = 0, timer = null, paused = reduced;
-    const show = (n) => {
-      i = (n + slides.length) % slides.length;
-      slides.forEach((s, k) => { s.classList.toggle('is-on', k === i); if (k === i) s.loading = 'eager'; });
+    let i = 0, timer = null, paused = reduced, turn = 0, done = 0;
+    // a photograph enters only once it is loaded, so it never fades in half drawn
+    const ready = (s) => { s.loading = 'eager'; return s.decode().catch(() => {}); };
+    const show = async (n) => {
+      const next = (n + slides.length) % slides.length, mine = ++turn;
+      if (next === i) return;
+      await ready(slides[next]);
+      if (mine !== turn) return;
+      const before = i; i = next;
+      clearTimeout(done);
+      slides.forEach((s, k) => { s.classList.toggle('is-on', k === i); s.classList.toggle('is-out', k === before); });
       dots.forEach((d, k) => d.setAttribute('aria-current', String(k === i)));
+      done = setTimeout(() => { slides.forEach((s) => s.classList.remove('is-out')); ready(slides[(i + 1) % slides.length]); }, 1900);
     };
-    const start = () => { clearInterval(timer); if (!paused) timer = setInterval(() => show(i + 1), 5000); };
+    const start = () => { clearInterval(timer); if (!paused) timer = setInterval(() => show(i + 1), 6000); };
     dots.forEach((d, k) => d.addEventListener('click', () => { show(k); start(); }));
     const setPause = (p) => {
-      paused = p; pause.setAttribute('aria-pressed', String(p));
+      paused = p; hero.classList.toggle('is-paused', p); pause.setAttribute('aria-pressed', String(p));
       pause.setAttribute('aria-label', p ? 'Play the photographs' : 'Pause the photographs');
       pause.innerHTML = p
         ? '<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M4 2.5v9l7-4.5z" fill="currentColor"/></svg>'

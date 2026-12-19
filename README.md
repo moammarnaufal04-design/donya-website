@@ -8,6 +8,9 @@ Website PT DONYA TRANS NUSANTARA. Situs statis (tanpa database), di-hosting di V
 - `credits.html`: daftar sumber dan lisensi foto stok. Wajib ada, karena beberapa lisensi (CC BY, CC BY-SA) meminta nama pembuatnya dicantumkan.
 - `images/`: semua foto (format `.webp`).
 - `brand/`: logo vektor (ikon, logo lengkap, logo putih).
+- `legal.html`: halaman legalitas.
+- `fonts/`: huruf Archivo dan Hanken Grotesk, dimuat dari website sendiri.
+- `vercel.json`: pengaturan keamanan dan cache di server.
 - `assets/`: CSS dan JS tampilan. Tidak perlu diubah.
 
 ## Cara update tanpa Claude (lewat GitHub di browser)
@@ -32,3 +35,9 @@ Catatan:
 - **Company profile (PDF):** file `files/PT-Donya-Trans-Nusantara-Company-Profile.pdf`. Untuk memperbarui, upload PDF baru dengan nama yang persis sama.
 - Kalau memakai foto stok baru, tambahkan juga sumber dan lisensinya di `credits.html`.
 - Tulis "PT DONYA TRANS NUSANTARA" tanpa titik setelah PT.
+
+## Keamanan dan cache (`vercel.json`)
+
+- Browser hanya boleh menjalankan skrip dari website ini sendiri. Kalau nanti mau memasang layanan luar (Google Analytics, YouTube, peta, live chat), alamatnya harus ditambahkan dulu ke `Content-Security-Policy`. Kalau tidak, layanan itu diblokir.
+- Skrip tidak boleh ditulis langsung di HTML; simpan sebagai file di `js/`.
+- Foto disimpan browser pengunjung selama 1 hari. Kalau mengganti foto dengan nama file yang sama, tambahkan `?v=2` (lalu `?v=3`, dan seterusnya) di belakang namanya pada `index.html`.
